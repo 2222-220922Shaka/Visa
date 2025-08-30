@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visa Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="splash-screen" style="position:fixed;top:0;left:0;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;background:white;z-index:1000;">
+    <img src="IMAGES/logosw.png" 
+     alt="Splash Image" 
+     style="max-width:10vw;
+            max-height:10vh;
+            cursor:pointer;
+            background-color:white;" 
+     id="splash-image">
+ </div>
+  <main class="login-container" id="login-main" style="display:none;">
+      <div class="login-card">
+          <div class="logo-section">
+              <img src="IMAGES/Swift logo.png" alt="SWIFT Logo" class="swift-logo">
+              
+          </div>
+          <h1 style="padding-right: 20px;">SWIFT</h1>
+          <form id="loginForm" class="login-form">
+              <div class="form-group">
+                <label for="username">Username</label>
+                  <input type="text" id="username" name="username" required aria-required="true" autocomplete="username">
+                  
+              </div>
+              <div class="form-group">
+                <label for="password">Password</label>
+                  <input type="password" id="password" name="password" required aria-required="true" autocomplete="current-password">
+                 
+              </div>
+              <div class="form-group">
+                <label for="password">Secret key</label>
+                  <input type="password" id="code" name="Authentication Code" required aria-required="true" autocomplete="current-password">
+                  
+              </div>
+              <button type="submit" class="login-button">Login</button>
+              <div id="errorMessage" class="error-message" role="alert" aria-live="polite"></div>
+          </form>
+          
+          
+      </div>
+  </main>
+  <script src="script.js"></script>
+  <script>
+    // Splash screen logic
+    const splash = document.getElementById('splash-screen');
+    const loginMain = document.getElementById('login-main');
+    const splashImage = document.getElementById('splash-image');
+    function showLogin() {
+      splash.style.display = 'none';
+      loginMain.style.display = 'flex';
+      // Focus username input for accessibility
+      const userInput = document.getElementById('username');
+      if(userInput) userInput.focus();
+    }
+    splashImage.addEventListener('click', showLogin);
+    document.addEventListener('keydown', function(e) {
+      if (splash.style.display !== 'none' && (e.key === 'Enter' || e.key === ' ')) {
+        showLogin();
+      }
+    });
+  </script>
+</body>
+</html>
